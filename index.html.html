@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday Papa 🎂</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background: linear-gradient(
+    135deg, 
+    #ffe6f7,  /* pastel pink */
+    #fff3cd,  /* pastel yellow */
+    #e0ffe6,  /* mint */
+    #e6f0ff,  /* baby blue */
+    #f0e6ff   /* lavender */
+  );
+      background-size: 400% 400%;
+      animation: bgMove 15s ease infinite;
+      overflow: hidden;
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      color: white;
+    }
+
+    @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    h1 {
+      font-size: 3.5em;
+      margin-top: 40px;
+      background: linear-gradient(to right, #ff6ec4, #7873f5, #fddb92);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 2px 2px 10px rgba(255,255,255,0.6);
+      animation: shimmer 3s linear infinite;
+    }
+
+    @keyframes shimmer {
+      from { background-position: 0% }
+      to { background-position: 200% }
+    }
+
+    /* Cake */
+.cake {
+  position: relative;
+  width: 220px;
+  height: 150px;
+  margin: 60px auto 20px auto; /* top margin increases space from heading */
+  border-radius: 0 0 20px 20px;
+  overflow: visible;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+  background: #ffdde1;
+}
+
+
+/* Layers with frosting effect */
+.layer {
+  height: 50px;
+  position: relative;
+  overflow: hidden;
+}
+
+.layer:nth-child(1) { 
+  background: linear-gradient(145deg, #ff9a9e, #fecfef);
+  box-shadow: inset 0 -5px 10px rgba(255,255,255,0.3);
+}
+.layer:nth-child(2) { 
+  background: linear-gradient(145deg, #a1c4fd, #c2e9fb);
+  box-shadow: inset 0 -5px 10px rgba(255,255,255,0.3);
+}
+.layer:nth-child(3) { 
+  background: linear-gradient(145deg, #fddb92, #d1fdff);
+  box-shadow: inset 0 -5px 10px rgba(255,255,255,0.3);
+}
+
+/* Frosting edge */
+.layer::after {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 0;
+  width: 100%;
+  height: 15px;
+  border-radius: 50% / 50%;
+  background: rgba(255,255,255,0.6);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* Candle */
+/* Candle body */
+/* Candle */
+.candle {
+  position: absolute;
+  bottom: 100%; /* sits on top of cake */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 30px;
+  background: linear-gradient(to bottom, #fff8e1 0%, #ffe0b2 100%);
+  border-radius: 3px;
+  box-shadow: inset -1px -1px 3px rgba(0,0,0,0.1), 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* Wick */
+.candle::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 4px;
+  background: #333;
+  border-radius: 1px;
+  z-index: 10;
+}
+
+/* Flame (child of candle) */
+.flame {
+  position: absolute;
+  top: -18px; /* sits above the candle */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 18px;
+  background: radial-gradient(circle at 50% 20%, #fff200 0%, #ff7f00 60%, #ff1a1a 100%);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  filter: drop-shadow(0 0 8px #ffd700) drop-shadow(0 0 15px #ff8c00);
+  animation: flicker 0.3s infinite alternate;
+  z-index: 11;
+}
+
+@keyframes flicker {
+  0% {
+    transform: translateX(-50%) scale(1,1);
+    opacity: 1;
+  }
+  50% {
+    transform: translateX(-52%) scale(1.05,1.1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateX(-48%) scale(0.95,1);
+    opacity: 1;
+  }
+}
+
+
+
+
+    /* Message with typing */
+    .message {
+      font-size: 1.3em;
+      max-width: 700px;
+      margin: 25px auto;
+      line-height: 1.6;
+      padding: 20px;
+      border-radius: 15px;
+      background: rgba(0,0,0,0.4);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+      overflow: hidden;
+      white-space: pre-line;
+      text-shadow: 1px 1px 8px #ffb6c1;
+    }
+
+    /* Balloons */
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      width: 70px;
+      height: 90px;
+      border-radius: 50%;
+      opacity: 0.9;
+      animation: floatUp 8s infinite ease-in;
+      box-shadow: inset -10px -10px 20px rgba(0,0,0,0.2);
+    }
+    .balloon::after {
+      content: "";
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      width: 2px;
+      height: 30px;
+      background: #333;
+      transform: translateX(-50%);
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-1000px) scale(1.2); opacity: 0; }
+    }
+
+    /* Confetti */
+    .confetti {
+      position: absolute;
+      width: 8px;
+      height: 12px;
+      background: yellow;
+      top: -10px;
+      animation: fall linear forwards;
+    }
+    @keyframes fall {
+      to { transform: translateY(100vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <h1>🎉 Happy Birthday Papa 🎉</h1>
+
+  <div class="cake">
+  <div class="layer"></div>
+  <div class="layer"></div>
+  <div class="layer"></div>
+
+  <div class="candle">
+    <div class="flame"></div>
+  </div>
+</div>
+
+
+
+  <div class="message" id="msg"></div>
+
+  <script>
+    // Typing effect
+    const text = `Dear Papa ❤,
+
+Wishing you HAPPIEST BIRTHDAY PAPA! I miss you so much today.
+Thank you for everything you do for us, for always being strong, and for showing me what hard work and love really look like. I’m so proud to be your daughter. You’ve always been my biggest support, and I hope you know how much I appreciate you,even if I don’t say it enough.
+Counting down the days until we can see you. Until then, sending you all my love and warm wishes. Enjoy your day, Papa. You mean the world to me.
+Love you loads💖`;
+    let i = 0;
+    function typeMessage() {
+      if (i < text.length) {
+        document.getElementById("msg").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeMessage, 45);
+      }
+    }
+    typeMessage();
+
+    // Balloons
+    const colors = ["#ff6ec4", "#7873f5", "#fddb92", "#a1c4fd", "#ff9a9e"];
+    for (let i = 0; i < 25; i++) {
+      let balloon = document.createElement("div");
+      balloon.className = "balloon";
+      balloon.style.left = Math.random() * window.innerWidth + "px";
+      balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
+      balloon.style.animationDuration = (5 + Math.random() * 4) + "s";
+      document.body.appendChild(balloon);
+    }
+
+    // Confetti
+    for (let i = 0; i < 70; i++) {
+      let confetti = document.createElement("div");
+      confetti.className = "confetti";
+      confetti.style.left = Math.random() * window.innerWidth + "px";
+      confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+      confetti.style.animationDuration = (3 + Math.random() * 3) + "s";
+      confetti.style.animationName = "fall";
+      document.body.appendChild(confetti);
+    }
+  </script>
+</body>
+</html>
